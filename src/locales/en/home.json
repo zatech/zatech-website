@@ -29,9 +29,8 @@
     },
     "requestInvite": {
       "title": "Request an Invite",
-      "content": "We welcome nearly anyone to join our community, but to prevent spam we are invite-only.\n\nTo request an invite, send an email to invite@zatech.co.za from an address you intend to use long term (not your work email – you'll be in this community for a long time). Include your name, occupation, a brief explanation of why you want to join, and how you heard about us.\n\nFinally, please include a link to your LinkedIn, Twitter, GitHub, or another site that shows you're a real person. None of the above information will be shared outside the admin team, who use it solely to assess your application. We approve 99% of applications and only reject spammers, scammers, and bots.",
-      "highlight": "invite@zatech.co.za",
-      "highlightHref": "mailto:invite@zatech.co.za"
+      "content": "We welcome nearly anyone to join our community, but to prevent spam we are invite-only.\n\nTo request an invite, send an email to invite@zatech.co.za from an address you intend to use long term (not your work email – you'll be in this community for a long time). Include your name, occupation, a brief explanation of why you want to join, and how you heard about us. If you'd like to hear from us, add: \"It is ok to email me (about once a month) about ZATech competitions, events and news.\"\n\nFinally, please include a link to your LinkedIn, Twitter, GitHub, or another site that shows you're a real person. None of the above information will be shared outside the admin team, who use it solely to assess your application and, if you said it's ok, to send you occasional ZATech emails. We approve 99% of applications and only reject spammers, scammers, and bots.",
+      "highlight": "invite@zatech.co.za"
     }
   },
   "images": {
