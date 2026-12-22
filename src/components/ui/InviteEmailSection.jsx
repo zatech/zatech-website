@@ -1,16 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import PropTypes from "prop-types";
 import { useTranslation, Trans } from "react-i18next";
 import "./InviteEmailSection.css";
-import {
-  INVITE_ADDRESS,
-  CONSENT_LINE,
-  inviteMailto,
-  inviteGmailUrl,
-  inviteOutlookUrl,
-  inviteCopyText,
-} from "../../utils/inviteMailto";
-import copyText from "../../utils/copyText";
+import { INVITE_ADDRESS, CONSENT_LINE } from "../../utils/inviteMailto";
+import SendSplitButton from "./SendSplitButton";
 
 // AI helped to refine the animation logic for typing effect in the email preview.
 // Sample email data for typing animation
@@ -253,18 +246,6 @@ function InviteEmailSection({ className }) {
 
   const sample = emailSamples[sampleIndex];
 
-  // Copy feedback, shown under the buttons and announced to screen readers.
-  const [copyStatus, setCopyStatus] = useState("");
-  const statusTimer = useRef();
-  useEffect(() => () => clearTimeout(statusTimer.current), []);
-
-  const handleCopy = (text, successKey) => async () => {
-    const ok = await copyText(text);
-    clearTimeout(statusTimer.current);
-    setCopyStatus(t(ok ? successKey : "actions.copyFailed"));
-    statusTimer.current = setTimeout(() => setCopyStatus(""), 4000);
-  };
-
   const tokenClass = (field) => {
     const classes = ["email-token"];
     const full = sample[field] || "";
@@ -294,14 +275,7 @@ function InviteEmailSection({ className }) {
               <p className="invite-email-line">
                 <Trans i18nKey="intro" ns="inviteSection">
                   Email <span className="invite-email">{INVITE_ADDRESS}</span> with a short introduction.
-                </Trans>{" "}
-                <button
-                  type="button"
-                  className="invite-copy-address"
-                  onClick={handleCopy(INVITE_ADDRESS, "actions.addressCopied")}
-                >
-                  {t('actions.copyAddress')}
-                </button>
+                </Trans>
               </p>
               <p className="invite-summary">{t('summary')}</p>
               <ol className="invite-steps">
@@ -312,27 +286,8 @@ function InviteEmailSection({ className }) {
                   </li>
                 ))}
               </ol>
-              <div className="invite-actions" role="group" aria-labelledby="invite-actions-label">
-                <p id="invite-actions-label" className="invite-actions-label">{t('actions.label')}</p>
-                <div className="invite-actions-buttons">
-                  <a className="mailto-button" href={inviteGmailUrl} target="_blank" rel="noopener noreferrer">
-                    {t('actions.gmail')}<span className="visually-hidden"> {t('actions.newTab')}</span>
-                  </a>
-                  <a className="mailto-button" href={inviteOutlookUrl} target="_blank" rel="noopener noreferrer">
-                    {t('actions.outlook')}<span className="visually-hidden"> {t('actions.newTab')}</span>
-                  </a>
-                  <a className="mailto-button mailto-button--secondary" href={inviteMailto}>
-                    {t('actions.app')}
-                  </a>
-                  <button
-                    type="button"
-                    className="mailto-button mailto-button--secondary"
-                    onClick={handleCopy(inviteCopyText, "actions.copied")}
-                  >
-                    {t('actions.copy')}
-                  </button>
-                </div>
-                <p className="invite-copy-status" role="status" aria-live="polite">{copyStatus}</p>
+              <div className="invite-actions">
+                <SendSplitButton />
               </div>
             </div>
 

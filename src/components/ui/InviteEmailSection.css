@@ -72,16 +72,11 @@
   word-wrap: break-word;
 }
 
+/* Plain text, not a link: one click selects the whole address for copying. */
 .invite-email-line .invite-email {
-  color: #1d4ed8;
-  text-decoration: none;
-  transition: color 0.2s ease;
+  color: #0f172a;
   word-break: break-word;
-}
-
-.invite-email-line .invite-email:hover {
-  color: #1e40af;
-  text-decoration: underline;
+  user-select: all;
 }
 
 .invite-summary {
@@ -127,105 +122,119 @@
 }
 
 .invite-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
   margin-top: 4px;
 }
 
-.invite-actions-label {
-  margin: 0;
-  font-weight: 700;
-  color: #0f172a;
-  font-size: 0.95rem;
-}
-
-.invite-actions-buttons {
+/* Split button: "Send in Gmail" plus an arrow that opens the other options */
+.send-split {
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.mailto-button {
+.send-split-group {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(162, 79, 0, 0.25);
+}
+
+.send-split-main,
+.send-split-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 0.85rem 1.7rem;
-  border-radius: 8px;
+  min-height: 44px;
   background: var(--brand-orange);
   color: #1a1206;
+  font: inherit;
   font-weight: 600;
   font-size: 0.9rem;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(162, 79, 0, 0.25);
   border: 1px solid rgba(0, 0, 0, 0.12);
-  white-space: nowrap;
-  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.35);
-}
-
-.mailto-button:hover {
-  background: var(--brand-orange-hover);
-  color: #120a02;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(162, 79, 0, 0.4);
-}
-
-.mailto-button:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 6px rgba(162, 79, 0, 0.3);
-}
-
-button.mailto-button {
-  font-family: inherit;
+  transition: background 0.2s ease;
   cursor: pointer;
 }
 
-.mailto-button {
-  padding: 0.75rem 1.2rem;
+.send-split-main {
+  padding: 0.75rem 1.4rem;
+  border-radius: 8px 0 0 8px;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.mailto-button--secondary {
-  background: #fff;
-  border-color: #cbd5e1;
-  box-shadow: none;
-  text-shadow: none;
+.send-split-toggle {
+  width: 44px;
+  padding: 0;
+  border-left: 1px solid rgba(26, 18, 6, 0.35);
+  border-radius: 0 8px 8px 0;
 }
 
-.mailto-button--secondary:hover {
-  background: #fff7ed;
-  border-color: var(--brand-orange);
-  box-shadow: 0 2px 8px rgba(162, 79, 0, 0.15);
+.send-split-main:hover,
+.send-split-toggle:hover,
+.send-split-toggle[aria-expanded="true"] {
+  background: var(--brand-orange-hover);
+  color: #120a02;
 }
 
-.mailto-button:focus-visible,
-.invite-copy-address:focus-visible {
+.send-split-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.send-split-main:focus-visible,
+.send-split-toggle:focus-visible,
+.send-split-menu [role="menuitem"]:focus-visible {
   outline: 3px solid #1d4ed8;
   outline-offset: 2px;
 }
 
-.invite-copy-address {
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #1d4ed8;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+.send-split-menu {
+  position: absolute;
+  left: 0;
+  z-index: 20;
+  min-width: 100%;
+  max-width: calc(100vw - 32px);
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+}
+
+.send-split-menu[hidden] {
+  display: none;
+}
+
+.send-split-menu--down {
+  top: calc(100% + 6px);
+}
+
+.send-split-menu--up {
+  bottom: calc(100% + 6px);
+}
+
+.send-split-menu [role="menuitem"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.9rem;
+  border: 0;
   border-radius: 6px;
-  padding: 2px 8px;
-  margin-left: 4px;
+  background: none;
+  color: #1f2937;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-  vertical-align: middle;
 }
 
-.invite-copy-address:hover {
-  background: #dbeafe;
-}
-
-.invite-email-line .invite-email {
-  user-select: all;
+.send-split-menu [role="menuitem"]:hover,
+.send-split-menu [role="menuitem"]:focus-visible {
+  background: #fff7ed;
+  color: #120a02;
 }
 
 .invite-copy-status {
@@ -496,19 +505,12 @@ button.mailto-button {
     gap: 16px;
   }
 
-  .invite-actions-buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  .send-split-group {
+    align-self: stretch;
   }
 
-  .invite-actions-buttons .mailto-button {
-    white-space: normal;
-    text-align: center;
-  }
-
-  .mailto-button {
-    width: 100%;
-    justify-content: center;
+  .send-split-main {
+    flex: 1;
   }
 
   .email-preview {
@@ -547,10 +549,6 @@ button.mailto-button {
     gap: 14px;
   }
 
-  .invite-actions {
-    gap: 10px;
-  }
-
   .invite-steps {
     padding-left: 1.2rem;
     gap: 12px;
@@ -558,10 +556,5 @@ button.mailto-button {
 
   .invite-steps li {
     padding-left: 0.25rem;
-  }
-
-  .mailto-button {
-    padding: 0.75rem 1.5rem;
-    font-size: 0.875rem;
   }
 }

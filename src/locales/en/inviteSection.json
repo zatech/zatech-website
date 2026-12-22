@@ -17,7 +17,7 @@
     },
     {
       "title": "Newsletter: yes or no",
-      "detail": "Say whether you'd like our monthly email about ZATech competitions, events and news. The ready-made email below already says yes; delete that line to opt out. If you write your own email and don't mention it, we won't sign you up."
+      "detail": "Our ready-made email says yes to a monthly email about competitions, events and news. Delete that line to opt out."
     }
   ],
   "email": {
@@ -27,10 +27,10 @@
     "regards": "Best regards"
   },
   "actions": {
-    "label": "Send the ready-made email",
-    "gmail": "Open in Gmail",
-    "outlook": "Open in Outlook",
-    "app": "Email app",
+    "gmail": "Send in Gmail",
+    "more": "More ways to send",
+    "outlook": "Send in Outlook",
+    "app": "Send in email app",
     "copy": "Copy email",
     "copyAddress": "Copy address",
     "newTab": "(opens in a new tab)",
