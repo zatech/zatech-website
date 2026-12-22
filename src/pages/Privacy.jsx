@@ -15,6 +15,7 @@ export default function Privacy() {
           <h1 className="text-card-title">{t('title')}</h1>
           <div className="text-card-content">
             <p>{t('content')}</p>
+            <p>{t('unsubscribe')}</p>
           </div>
         </div>
 

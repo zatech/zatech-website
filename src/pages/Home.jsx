@@ -9,6 +9,7 @@ import TextCard from "../components/ui/TextCard";
 import AboutSection from "../components/ui/AboutSection";
 import FAQSection from "../components/ui/FAQSection";
 import InviteEmailSection from "../components/ui/InviteEmailSection";
+import { inviteMailto } from "../utils/inviteMailto";
 import WhyJoinImage from "../assets/images/why-join.optimized.jpg";
 import WhyJoinImageWebp from "../assets/images/why-join.optimized.webp";
 import WhyJoinImageSmall from "../assets/images/why-join.640w.jpg";
@@ -155,7 +156,7 @@ export default function Home() {
               title={t('community.requestInvite.title')}
               content={t('community.requestInvite.content')}
               highlight={t('community.requestInvite.highlight')}
-              highlightHref={t('community.requestInvite.highlightHref')}
+              highlightHref={inviteMailto}
             />
           </div>
 

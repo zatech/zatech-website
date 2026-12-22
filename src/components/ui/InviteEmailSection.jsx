@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import PropTypes from "prop-types";
 import { useTranslation, Trans } from "react-i18next";
 import "./InviteEmailSection.css";
+import { inviteMailto, CONSENT_LINE } from "../../utils/inviteMailto";
 
 // AI helped to refine the animation logic for typing effect in the email preview.
 // Sample email data for typing animation
@@ -244,15 +245,7 @@ function InviteEmailSection({ className }) {
 
   const sample = emailSamples[sampleIndex];
 
-  const mailtoSubject = encodeURIComponent("ZATech invite request - [Your Name]");
-  const mailtoBody = encodeURIComponent(
-    `Hi, I'm [Your Name], a [Your Role] based in [Your Location].\n\n` +
-      `I'd love to join ZATech to [Why you want to join].\n\n` +
-      `I heard about the community through [How you found us].\n\n` +
-      `You can check me out here: [LinkedIn/GitHub/Portfolio] – [URL].\n\n` +
-      `Thanks for your time!\n[Your Name]`
-  );
-  const mailtoLink = `mailto:invite@zatech.co.za?subject=${mailtoSubject}&body=${mailtoBody}`;
+  const mailtoLink = inviteMailto;
 
   const tokenClass = (field) => {
     const classes = ["email-token"];
@@ -282,7 +275,7 @@ function InviteEmailSection({ className }) {
               <h2>{t('title')}</h2>
               <p className="invite-email-line">
                 <Trans i18nKey="intro" ns="inviteSection">
-                  Email <a className="invite-email" href="mailto:invite@zatech.co.za">invite@zatech.co.za</a> with a short introduction.
+                  Email <a className="invite-email" href={mailtoLink}>invite@zatech.co.za</a> with a short introduction.
                 </Trans>
               </p>
               <p className="invite-summary">{t('summary')}</p>
@@ -349,6 +342,7 @@ function InviteEmailSection({ className }) {
                     <span className="email-link-url">{sample.linkUrl}</span>
                   </a>
                 </p>
+                <p className="email-consent">{CONSENT_LINE}</p>
                 <p>{t('email.thanks')}</p>
                 <p>
                   {t('email.regards')}
