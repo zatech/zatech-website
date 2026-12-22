@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import PropTypes from "prop-types";
 import { useTranslation, Trans } from "react-i18next";
 import "./InviteEmailSection.css";
-import { inviteMailto, CONSENT_LINE } from "../../utils/inviteMailto";
+import { INVITE_ADDRESS, CONSENT_LINE } from "../../utils/inviteMailto";
+import SendSplitButton from "./SendSplitButton";
 
 // AI helped to refine the animation logic for typing effect in the email preview.
 // Sample email data for typing animation
@@ -245,8 +246,6 @@ function InviteEmailSection({ className }) {
 
   const sample = emailSamples[sampleIndex];
 
-  const mailtoLink = inviteMailto;
-
   const tokenClass = (field) => {
     const classes = ["email-token"];
     const full = sample[field] || "";
@@ -275,7 +274,7 @@ function InviteEmailSection({ className }) {
               <h2>{t('title')}</h2>
               <p className="invite-email-line">
                 <Trans i18nKey="intro" ns="inviteSection">
-                  Email <a className="invite-email" href={mailtoLink}>invite@zatech.co.za</a> with a short introduction.
+                  Email <span className="invite-email">{INVITE_ADDRESS}</span> with a short introduction.
                 </Trans>
               </p>
               <p className="invite-summary">{t('summary')}</p>
@@ -288,9 +287,7 @@ function InviteEmailSection({ className }) {
                 ))}
               </ol>
               <div className="invite-actions">
-                <a className="mailto-button" href={mailtoLink}>
-                  {t('button')}
-                </a>
+                <SendSplitButton />
               </div>
             </div>
 
