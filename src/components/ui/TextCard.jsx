@@ -1,8 +1,19 @@
 import PropTypes from 'prop-types';
 import './TextCard.css';
+import scrollSectionIntoView from '../../utils/scrollToSection';
 
 // TextCard component to display a card with title, content, and optional highlighted text
 function TextCard({ title, content, highlight, highlightHref, gridArea }) {
+  // In-page links (#section) scroll smoothly below the fixed navbar.
+  const handleHighlightClick = (event) => {
+    if (!highlightHref || !highlightHref.startsWith('#')) return;
+    event.preventDefault();
+    scrollSectionIntoView(highlightHref.slice(1), { offset: 24 });
+    if (typeof window !== 'undefined' && window.location.hash !== highlightHref) {
+      window.history.replaceState(null, '', highlightHref);
+    }
+  };
+
   return (
     <div className={`text-card ${gridArea ? `grid-area-${gridArea}` : ''}`}>
       <h3 className="text-card-title">{title}</h3>
@@ -17,6 +28,7 @@ function TextCard({ title, content, highlight, highlightHref, gridArea }) {
                   <a
                     className="text-highlight"
                     href={highlightHref}
+                    onClick={handleHighlightClick}
                     target={highlightHref.startsWith('http') ? '_blank' : undefined}
                     rel={highlightHref.startsWith('http') ? 'noreferrer' : undefined}
                   >
